@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+
+{% block title %}Eye Disease Prediction - Smart Eye Care{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card shadow-lg border-0 rounded-3 overflow-hidden">
+            <div class="card-body p-5">
+                <h2 class="text-center mb-4">Eye Disease Prediction</h2>
+                <p class="text-center text-muted mb-4">Upload your retinal fundus image for analysis</p>
+                
+                <form method="POST" enctype="multipart/form-data">
+                    <div class="mb-4">
+                        <label for="image" class="form-label">Select Image</label>
+                        <input type="file" class="form-control" id="image" name="image" accept="image/*" required>
+                        <div class="form-text">Supported formats: PNG, JPG, JPEG. Maximum file size: 16MB.</div>
+                    </div>
+                    
+                    <div class="mb-4 text-center">
+                        <img id="preview" src="#" alt="Image preview" class="img-fluid rounded" style="max-height: 300px; display: none;">
+                    </div>
+                    
+                    <div class="d-grid">
+                        <button type="submit" class="btn btn-primary btn-lg">Analyze Image</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    document.getElementById('image').addEventListener('change', function(e) {
+        const file = e.target.files[0];
+        if (file) {
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                document.getElementById('preview').src = e.target.result;
+                document.getElementById('preview').style.display = 'block';
+            }
+            reader.readAsDataURL(file);
+        }
+    });
+</script>
+{% endblock %}

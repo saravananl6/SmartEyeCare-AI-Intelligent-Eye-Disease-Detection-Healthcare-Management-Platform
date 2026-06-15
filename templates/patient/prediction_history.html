@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+
+{% block title %}Prediction History - Smart Eye Care{% endblock %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col-12">
+        <div class="card shadow-sm border-0 rounded-3 overflow-hidden">
+            <div class="card-body p-4">
+                <h2 class="card-title">Prediction History</h2>
+                <p class="card-text">View all your past predictions</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4">
+    {% for prediction in predictions %}
+    <div class="col-md-6">
+        <div class="card shadow-sm border-0 rounded-3 overflow-hidden">
+            
+
+<div class="row g-0">
+    <div class="col-md-4">
+        <img src="{{ url_for('uploaded_file', filename=prediction.image_path) }}" alt="Retinal Image" class="img-fluid rounded-start h-100" style="object-fit: cover;">
+    </div>
+    <div class="col-md-8">
+        <div class="card-body">
+            <h5 class="card-title">{{ prediction.predicted_class.replace('_', ' ').title() }}</h5>
+            <p class="card-text">{{ prediction.explanation[:100] }}...</p>
+            <p class="card-text"><small class="text-muted">{{ prediction.timestamp.strftime('%d %b %Y, %I:%M %p') }}</small></p>
+            <a href="{{ url_for('patient_prediction_detail', prediction_id=prediction.id) }}" class="btn btn-primary btn-sm">View Details</a>
+        </div>
+    </div>
+</div>
+        </div>
+        
+        <!-- Modal -->
+        <div class="modal fade" id="predictionModal{{ prediction.id }}" tabindex="-1" aria-labelledby="predictionModalLabel{{ prediction.id }}" aria-hidden="true">
+            <div class="modal-dialog modal-lg">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="predictionModalLabel{{ prediction.id }}">Prediction Details</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    
+
+<div class="modal-body">
+    <div class="row">
+        <div class="col-md-6">
+            <img src="{{ url_for('uploaded_file', filename=prediction.image_path) }}" alt="Retinal Image" class="img-fluid rounded">
+        </div>
+        
+    
+                            <div class="col-md-6">
+                                <h5>Predicted Condition:</h5>
+                                <p>{{ prediction.predicted_class.replace('_', ' ').title() }}</p>
+                                
+                                <h5>What is this condition?</h5>
+                                <p>{{ prediction.explanation }}</p>
+                                
+                                <h5>Recommendations:</h5>
+                                <p>{{ prediction.recommendation }}</p>
+                                
+                                <p class="text-muted">Prediction Date: {{ prediction.timestamp.strftime('%d %b %Y, %I:%M %p') }}</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+</div>
+</div>
+</div>
+</div>
+{% if not predictions %}
+    <div class="text-center py-5">
+        <p class="text-muted">No predictions yet. <a href="{{ url_for('patient_prediction') }}">Upload an image</a> to get started.</p>
+    </div>
+{% endif %}
+{% endblock %}

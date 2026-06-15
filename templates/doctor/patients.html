@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+
+{% block title %}Patients - Smart Eye Care{% endblock %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col-12">
+        <div class="card shadow-sm border-0 rounded-3 overflow-hidden">
+            <div class="card-body p-4">
+                <h2 class="card-title">All Patients</h2>
+                <p class="card-text">View all registered patients</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+<div class="row g-4">
+    {% for patient in patients %}
+    <div class="col-md-4">
+        <div class="card shadow-sm border-0 rounded-3 overflow-hidden h-100">
+            <div class="card-body p-4">
+                <div class="d-flex align-items-center mb-3">
+                    <div class="rounded-circle bg-primary bg-gradient text-white d-flex align-items-center justify-content-center me-3" style="width: 60px; height: 60px;">
+                        <i class="fas fa-user fa-2x"></i>
+                    </div>
+                    <div>
+                        <h5 class="card-title mb-0">{{ patient.name }}</h5>
+                        <p class="card-text text-muted mb-0">Patient</p>
+                    </div>
+                </div>
+                <a href="{{ url_for('doctor_patient_predictions', patient_id=patient.id) }}" class="btn btn-primary btn-sm">View Predictions</a>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

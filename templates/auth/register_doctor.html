@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+
+{% block title %}Doctor Registration - Smart Eye Care{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card shadow-lg border-0 rounded-3 overflow-hidden">
+            <div class="card-body p-5">
+                <h2 class="text-center mb-4">Doctor Registration</h2>
+                <form method="POST">
+                    <div class="mb-3">
+                        <label for="name" class="form-label">Full Name</label>
+                        <input type="text" class="form-control" id="name" name="name" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="email" class="form-label">Email</label>
+                        <input type="email" class="form-control" id="email" name="email" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="password" class="form-label">Password</label>
+                        <input type="password" class="form-control" id="password" name="password" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="phone" class="form-label">Phone Number</label>
+                        <input type="tel" class="form-control" id="phone" name="phone">
+                    </div>
+                    <div class="mb-3">
+                        <label for="location" class="form-label">Location</label>
+                        <input type="text" class="form-control" id="location" name="location">
+                    </div>
+                    <div class="mb-3">
+                        <label for="specialist" class="form-label">Specialist</label>
+                        <select class="form-select" id="specialist" name="specialist" required>
+                            <option value="">Select Specialist</option>
+                            <option value="cataract">Cataract</option>
+                            <option value="diabetic_retinopathy">Diabetic Retinopathy</option>
+                            <option value="glaucoma">Glaucoma</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label for="clinic_name" class="form-label">Clinic Name</label>
+                        <input type="text" class="form-control" id="clinic_name" name="clinic_name">
+                    </div>
+                    <div class="d-grid">
+                        <button type="submit" class="btn btn-primary">Register</button>
+                    </div>
+                </form>
+                <div class="text-center mt-3">
+                    <p>Already have an account? <a href="{{ url_for('login') }}">Login</a></p>
+                    <p>Register as a patient? <a href="{{ url_for('register') }}">Patient Registration</a></p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

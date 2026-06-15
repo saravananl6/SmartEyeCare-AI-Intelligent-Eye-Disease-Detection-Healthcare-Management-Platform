@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+
+{% block title %}My Appointments - Smart Eye Care{% endblock %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col-12">
+        <div class="card shadow-sm border-0 rounded-3 overflow-hidden">
+            <div class="card-body p-4">
+                <h2 class="card-title">My Appointments</h2>
+                <p class="card-text">View and manage your appointments</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="card shadow-sm border-0 rounded-3 overflow-hidden">
+    <div class="card-body p-4">
+        {% if appointments %}
+            <div class="table-responsive">
+                <table class="table table-hover">
+                    <thead>
+                        <tr>
+                            <th>Doctor</th>
+                            <th>Date</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for appointment in appointments %}
+                        <tr>
+                            <td>Dr. {{ appointment.doctor.name }}</td>
+                            <td>{{ appointment.date.strftime('%d %b %Y') }}</td>
+                            <td>
+                                {% if appointment.status == 'pending' %}
+                                    <span class="badge bg-warning">Pending</span>
+                                {% elif appointment.status == 'accepted' %}
+                                    <span class="badge bg-success">Accepted</span>
+                                {% else %}
+                                    <span class="badge bg-danger">Rejected</span>
+                                {% endif %}
+                            </td>
+                            <td>
+                                {% set days_until = (appointment.date - current_date).days %}
+                                {% if appointment.status == 'accepted' %}
+                                    {% if days_until <= 2 %}
+                                        <span class="badge bg-danger">Appointment in {{ days_until }} day(s)</span>
+                                    {% else %}
+                                        <span class="badge bg-success">Appointment in {{ days_until }} day(s)</span>
+                                    {% endif %}
+                                {% endif %}
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        {% else %}
+            <p class="text-muted">No appointments found. <a href="{{ url_for('patient_doctors') }}">Find a doctor</a> to book one.</p>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,49 @@
+
+
+{% extends "base.html" %}
+
+{% block title %}Patient Predictions - Smart Eye Care{% endblock %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col-12">
+        <div class="card shadow-sm border-0 rounded-3 overflow-hidden">
+            <div class="card-body p-4">
+                <h2 class="card-title">Predictions for {{ patient.name }}</h2>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4">
+    {% for prediction in predictions %}
+    <div class="col-md-6">
+        <div class="card shadow-sm border-0 rounded-3 overflow-hidden">
+            <div class="row g-0">
+                <div class="col-md-4">
+                    <img src="{{ url_for('uploaded_file', filename=prediction.image_path) }}" alt="Retinal Image" class="img-fluid rounded-start h-100" style="object-fit: cover;">
+                </div>
+                <div class="col-md-8">
+                    <div class="card-body">
+                        <h5 class="card-title">{{ prediction.predicted_class.replace('_', ' ').title() }}</h5>
+                        <p class="card-text">{{ prediction.explanation[:100] }}...</p>
+                        <p class="card-text"><small class="text-muted">{{ prediction.timestamp.strftime('%d %b %Y, %I:%M %p') }}</small></p>
+                        <a href="{{ url_for('doctor_prediction_detail', prediction_id=prediction.id) }}" class="btn btn-primary btn-sm">View Details</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+
+{% if not predictions %}
+    <div class="text-center py-5">
+        <p class="text-muted">No predictions found for this patient.</p>
+    </div>
+{% endif %}
+
+<div class="text-center mt-4">
+    <a href="{{ url_for('doctor_patients') }}" class="btn btn-outline-primary">Back to Patients</a>
+</div>
+{% endblock %}

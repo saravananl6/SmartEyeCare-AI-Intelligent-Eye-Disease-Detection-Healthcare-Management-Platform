@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+
+{% block title %}Patients - Smart Eye Care{% endblock %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col-12">
+        <div class="card shadow-sm border-0 rounded-3 overflow-hidden">
+            <div class="card-body p-4">
+                <h2 class="card-title">All Patients</h2>
+                <p class="card-text">View and manage all registered patients</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="card shadow-sm border-0 rounded-3 overflow-hidden">
+    
+
+<div class="card-body p-4">
+    {% if patients %}
+        <div class="table-responsive">
+            <table class="table table-hover">
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Phone</th>
+                        <th>Location</th>
+                        <th>Predictions</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for patient in patients %}
+                    <tr>
+                        <td>{{ patient.name }}</td>
+                        <td>{{ patient.email }}</td>
+                        <td>{{ patient.phone }}</td>
+                        <td>{{ patient.location }}</td>
+                        <td>{{ patient.predictions|length }}</td>
+                        <td>
+                            <a href="{{ url_for('admin_patient_details', patient_id=patient.id) }}" class="btn btn-sm btn-outline-primary">View Details</a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% else %}
+        <p class="text-muted">No patients registered yet.</p>
+    {% endif %}
+</div>
+</div>
+{% endblock %}

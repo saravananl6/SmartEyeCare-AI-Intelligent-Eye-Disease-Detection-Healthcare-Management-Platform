@@ -1,0 +1,115 @@
+
+
+{% extends "base.html" %}
+
+{% block title %}Doctor Details - Smart Eye Care{% endblock %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col-12">
+        <div class="card shadow-sm border-0 rounded-3 overflow-hidden">
+            <div class="card-body p-4">
+                <h2 class="card-title">Doctor Details: {{ doctor.name }}</h2>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4 mb-4">
+    <div class="col-md-6">
+        <div class="card shadow-sm border-0 rounded-3 overflow-hidden">
+            <div class="card-header bg-primary text-white">
+                <h5 class="mb-0">Personal Information</h5>
+            </div>
+            <div class="card-body">
+                <p><strong>Name:</strong> {{ doctor.name }}</p>
+                <p><strong>Email:</strong> {{ doctor.email }}</p>
+                <p><strong>Phone:</strong> {{ doctor.phone }}</p>
+                <p><strong>Location:</strong> {{ doctor.location }}</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card shadow-sm border-0 rounded-3 overflow-hidden">
+            <div class="card-header bg-info text-white">
+                <h5 class="mb-0">Professional Information</h5>
+            </div>
+            <div class="card-body">
+                <p><strong>Specialist:</strong> {{ doctor.specialist.replace('_', ' ').title() }}</p>
+                <p><strong>Clinic Name:</strong> {{ doctor.clinic_name }}</p>
+                <p><strong>Availability:</strong> 
+                    {% if doctor.available %}
+                        <span class="badge bg-success">Available</span>
+                    {% else %}
+                        <span class="badge bg-danger">Not Available</span>
+                    {% endif %}
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4 mb-4">
+    <div class="col-12">
+        <div class="card shadow-sm border-0 rounded-3 overflow-hidden">
+            <div class="card-header bg-success text-white">
+                <h5 class="mb-0">Appointment Summary</h5>
+            </div>
+            <div class="card-body">
+                <p><strong>Total Appointments:</strong> {{ appointments|length }}</p>
+                <p><strong>Accepted Appointments:</strong> {{ appointments|selectattr('status', 'equalto', 'accepted')|list|length }}</p>
+                <p><strong>Pending Appointments:</strong> {{ appointments|selectattr('status', 'equalto', 'pending')|list|length }}</p>
+                <p><strong>Rejected Appointments:</strong> {{ appointments|selectattr('status', 'equalto', 'rejected')|list|length }}</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4 mb-4">
+    <div class="col-12">
+        <div class="card shadow-sm border-0 rounded-3 overflow-hidden">
+            <div class="card-header bg-warning text-dark">
+                <h5 class="mb-0">Recent Appointments</h5>
+            </div>
+            <div class="card-body">
+                {% if appointments %}
+                    <div class="table-responsive">
+                        <table class="table table-hover">
+                            <thead>
+                                <tr>
+                                    <th>Patient</th>
+                                    <th>Date</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for appointment in appointments[:10] %}
+                                <tr>
+                                    <td>{{ appointment.patient.name }}</td>
+                                    <td>{{ appointment.date.strftime('%d %b %Y') }}</td>
+                                    <td>
+                                        {% if appointment.status == 'pending' %}
+                                            <span class="badge bg-warning">Pending</span>
+                                        {% elif appointment.status == 'accepted' %}
+                                            <span class="badge bg-success">Accepted</span>
+                                        {% else %}
+                                            <span class="badge bg-danger">Rejected</span>
+                                        {% endif %}
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                {% else %}
+                    <p class="text-muted">No appointments found for this doctor.</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="text-center mt-4">
+    <a href="{{ url_for('admin_doctors') }}" class="btn btn-outline-primary">Back to Doctors</a>
+</div>
+{% endblock %}

@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+
+{% block title %}Prediction Result - Smart Eye Care{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-10">
+        <div class="card shadow-lg border-0 rounded-3 overflow-hidden">
+            <div class="card-body p-5">
+                <h2 class="text-center mb-4">Prediction Result</h2>
+                
+                
+
+<div class="row g-4">
+    <div class="col-md-6">
+        <div class="card shadow-sm border-0 rounded-3 overflow-hidden">
+            <div class="card-body p-4">
+                <h5 class="card-title">Uploaded Image</h5>
+                <img src="{{ url_for('uploaded_file', filename=prediction.image_path) }}" alt="Retinal Image" class="img-fluid rounded">
+            </div>
+        </div>
+    </div>
+   
+
+                    <div class="col-md-6">
+                        <div class="card shadow-sm border-0 rounded-3 overflow-hidden">
+                            <div class="card-body p-4">
+                                <h5 class="card-title">Prediction Details</h5>
+                                <div class="mb-3">
+                                    <h6>Predicted Condition:</h6>
+                                    <span class="badge bg-primary fs-6">{{ prediction.predicted_class.replace('_', ' ').title() }}</span>
+                                </div>
+                                <div class="mb-3">
+                                    <h6>What is this condition?</h6>
+                                    <p>{{ prediction.explanation }}</p>
+                                </div>
+                                <div class="mb-3">
+                                    <h6>Recommendations:</h6>
+                                    <p>{{ prediction.recommendation }}</p>
+                                </div>
+                                <div class="text-muted">
+                                    <small>Prediction Date: {{ prediction.timestamp.strftime('%d %b %Y, %I:%M %p') }}</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                {% if recommended_doctors %}
+                <div class="mt-4">
+                    <h4>Recommended Doctors</h4>
+                    <div class="row g-3">
+                        {% for doctor in recommended_doctors %}
+                        <div class="col-md-4">
+                            <div class="card shadow-sm border-0 rounded-3 overflow-hidden h-100">
+                                <div class="card-body p-3">
+                                    <h5 class="card-title">Dr. {{ doctor.name }}</h5>
+                                    <p class="card-text">
+                                        <strong>Specialist:</strong> {{ doctor.specialist.replace('_', ' ').title() }}<br>
+                                        <strong>Clinic:</strong> {{ doctor.clinic_name }}<br>
+                                        <strong>Location:</strong> {{ doctor.location }}<br>
+                                        <strong>Phone:</strong> {{ doctor.phone }}
+                                    </p>
+                                    <a href="{{ url_for('patient_book_appointment', doctor_id=doctor.id) }}" class="btn btn-primary btn-sm">Book Appointment</a>
+                                </div>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+                {% endif %}
+                
+                <div class="mt-4 text-center">
+                    <a href="{{ url_for('patient_prediction') }}" class="btn btn-outline-primary me-2">New Prediction</a>
+                    <a href="{{ url_for('patient_dashboard') }}" class="btn btn-outline-secondary">Dashboard</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+</div>
+</div>
+{% endblock %}

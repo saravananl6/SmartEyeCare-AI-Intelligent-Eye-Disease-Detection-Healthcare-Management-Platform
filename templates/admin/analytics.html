@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+
+{% block title %}Analytics - Smart Eye Care{% endblock %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col-12">
+        <div class="card shadow-sm border-0 rounded-3 overflow-hidden">
+            <div class="card-body p-4">
+                <h2 class="card-title">System Analytics</h2>
+                <p class="card-text">Visual representation of system data</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4">
+    <div class="col-md-6">
+        <div class="card shadow-sm border-0 rounded-3 overflow-hidden">
+            <div class="card-header bg-primary text-white">
+                <h5 class="mb-0">Disease Distribution</h5>
+            </div>
+            <div class="card-body text-center">
+                <img src="data:image/png;base64,{{ disease_chart }}" alt="Disease Distribution" class="img-fluid">
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card shadow-sm border-0 rounded-3 overflow-hidden">
+            <div class="card-header bg-success text-white">
+                <h5 class="mb-0">Patient Location Distribution</h5>
+            </div>
+            <div class="card-body text-center">
+                <img src="data:image/png;base64,{{ location_chart }}" alt="Patient Location Distribution" class="img-fluid">
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

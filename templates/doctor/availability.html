@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+
+{% block title %}Availability - Smart Eye Care{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card shadow-lg border-0 rounded-3 overflow-hidden">
+            <div class="card-body p-5">
+                <h2 class="text-center mb-4">Update Availability</h2>
+                
+                <div class="mb-4 text-center">
+                    <div class="d-inline-block p-4 rounded-circle {% if current_user.available %}bg-success{% else %}bg-danger{% endif %} text-white">
+                        <i class="fas fa-user-md fa-3x"></i>
+                    </div>
+                    <h4 class="mt-3">
+                        {% if current_user.available %}
+                            You are currently <span class="badge bg-success">Available</span>
+                        {% else %}
+                            You are currently <span class="badge bg-danger">Not Available</span>
+                        {% endif %}
+                    </h4>
+                </div>
+                
+                <form method="POST">
+                    <div class="form-check form-switch mb-4">
+                        <input class="form-check-input" type="checkbox" id="available" name="available" {% if current_user.available %}checked{% endif %}>
+                        <label class="form-check-label" for="available">
+                            Available for Appointments
+                        </label>
+                    </div>
+                    
+                    <div class="d-grid">
+                        <button type="submit" class="btn btn-primary">Update Status</button>
+                    </div>
+                </form>
+                
+                <div class="mt-4 text-center">
+                    <a href="{{ url_for('doctor_dashboard') }}" class="btn btn-outline-secondary">Back to Dashboard</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

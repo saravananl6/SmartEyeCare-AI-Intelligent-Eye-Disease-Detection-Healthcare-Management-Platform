@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+
+{% block title %}Find Doctors - Smart Eye Care{% endblock %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col-12">
+        <div class="card shadow-sm border-0 rounded-3 overflow-hidden">
+            <div class="card-body p-4">
+                <h2 class="card-title">Find Doctors</h2>
+                <p class="card-text">Browse and book appointments with specialist doctors</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4">
+    {% for doctor in doctors %}
+    <div class="col-md-4">
+        <div class="card shadow-sm border-0 rounded-3 overflow-hidden h-100">
+            <div class="card-body p-4">
+                <div class="d-flex align-items-center mb-3">
+                    <div class="rounded-circle bg-primary bg-gradient text-white d-flex align-items-center justify-content-center me-3" style="width: 60px; height: 60px;">
+                        <i class="fas fa-user-md fa-2x"></i>
+                    </div>
+                    <div>
+                        <h5 class="card-title mb-0">Dr. {{ doctor.name }}</h5>
+                        <p class="card-text text-muted mb-0">{{ doctor.specialist.replace('_', ' ').title() }}</p>
+                    </div>
+                </div>
+                <div class="mb-3">
+                    <p class="card-text">
+                        <strong>Clinic:</strong> {{ doctor.clinic_name }}<br>
+                        <strong>Location:</strong> {{ doctor.location }}<br>
+                        <strong>Phone:</strong> {{ doctor.phone }}
+                    </p>
+                </div>
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        {% if doctor.available %}
+                            <span class="badge bg-success">Available</span>
+                        {% else %}
+                            <span class="badge bg-danger">Not Available</span>
+                        {% endif %}
+                    </div>
+                    {% if doctor.available %}
+                        <a href="{{ url_for('patient_book_appointment', doctor_id=doctor.id) }}" class="btn btn-primary btn-sm">Book Appointment</a>
+                    {% else %}
+                        <button class="btn btn-secondary btn-sm" disabled>Not Available</button>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

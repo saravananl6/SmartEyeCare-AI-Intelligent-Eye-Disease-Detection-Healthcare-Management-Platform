@@ -1,0 +1,101 @@
+{% extends "base.html" %}
+
+{% block title %}Smart Eye Care - Home{% endblock %}
+
+{% block content %}
+<div class="hero-section text-center text-white py-5 mb-5" style="background-image: url('{{ url_for('static', filename='images/bg.jpg') }}'); background-size: cover; background-position: center; border-radius: 15px;">
+    <div class="hero-overlay p-5" style="background-color: rgba(0,0,0,0.6); border-radius: 15px;">
+        <h1 class="display-4 fw-bold mb-4">Smart Eye Care</h1>
+        <p class="lead mb-4">Advanced AI-powered retinal disease detection and management system</p>
+        {% if not current_user.is_authenticated %}
+            <div class="d-flex justify-content-center gap-3">
+                <a href="{{ url_for('login') }}" class="btn btn-primary btn-lg">Login</a>
+                <a href="{{ url_for('register') }}" class="btn btn-outline-light btn-lg">Register as Patient</a>
+                <a href="{{ url_for('register_doctor') }}" class="btn btn-outline-light btn-lg">Register as Doctor</a>
+            </div>
+        {% endif %}
+    </div>
+</div>
+
+<div class="row g-4 mb-5">
+    <div class="col-md-4">
+        <div class="card h-100 shadow-sm border-0 rounded-3 overflow-hidden">
+            <div class="card-body p-4">
+                <div class="feature-icon bg-primary bg-gradient text-white rounded-circle d-flex align-items-center justify-content-center mb-3" style="width: 70px; height: 70px;">
+                    <i class="fas fa-brain fa-2x"></i>
+                </div>
+                <h3 class="card-title">AI-Powered Detection</h3>
+                <p class="card-text">Our advanced deep learning model analyzes retinal images to detect various eye conditions with high accuracy.</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card h-100 shadow-sm border-0 rounded-3 overflow-hidden">
+            <div class="card-body p-4">
+                <div class="feature-icon bg-success bg-gradient text-white rounded-circle d-flex align-items-center justify-content-center mb-3" style="width: 70px; height: 70px;">
+                    <i class="fas fa-user-md fa-2x"></i>
+                </div>
+                <h3 class="card-title">Expert Consultation</h3>
+                <p class="card-text">Connect with specialized ophthalmologists for personalized care and treatment recommendations.</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card h-100 shadow-sm border-0 rounded-3 overflow-hidden">
+            <div class="card-body p-4">
+                <div class="feature-icon bg-info bg-gradient text-white rounded-circle d-flex align-items-center justify-content-center mb-3" style="width: 70px; height: 70px;">
+                    <i class="fas fa-calendar-check fa-2x"></i>
+                </div>
+                <h3 class="card-title">Easy Appointments</h3>
+                <p class="card-text">Book appointments with specialists seamlessly and manage your health records in one place.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4 mb-5">
+    <div class="col-md-6">
+        <div class="card shadow-sm border-0 rounded-3 overflow-hidden">
+            <div class="card-body p-4">
+                <h3 class="card-title mb-4">How It Works</h3>
+                <ol class="list-group list-group-numbered">
+                    <li class="list-group-item border-0 ps-0">Register as a patient on our platform</li>
+                    <li class="list-group-item border-0 ps-0">Upload your retinal fundus image</li>
+                    <li class="list-group-item border-0 ps-0">Our AI model analyzes the image and provides a prediction</li>
+                    <li class="list-group-item border-0 ps-0">Get detailed information about the detected condition</li>
+                    <li class="list-group-item border-0 ps-0">Book an appointment with a specialist if needed</li>
+                </ol>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card shadow-sm border-0 rounded-3 overflow-hidden">
+            <div class="card-body p-4">
+                <h3 class="card-title mb-4">Conditions We Detect</h3>
+                <ul class="list-group">
+                    <li class="list-group-item d-flex align-items-center border-0">
+                        <i class="fas fa-eye text-primary me-3"></i>
+                        Cataract
+                    </li>
+                    <li class="list-group-item d-flex align-items-center border-0">
+                        <i class="fas fa-eye text-primary me-3"></i>
+                        Diabetic Retinopathy
+                    </li>
+                    <li class="list-group-item d-flex align-items-center border-0">
+                        <i class="fas fa-eye text-primary me-3"></i>
+                        Glaucoma
+                    </li>
+                    <li class="list-group-item d-flex align-items-center border-0">
+                        <i class="fas fa-eye text-primary me-3"></i>
+                        Redness
+                    </li>
+                    <li class="list-group-item d-flex align-items-center border-0">
+                        <i class="fas fa-eye text-primary me-3"></i>
+                        Wrinkles
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

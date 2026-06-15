@@ -1,0 +1,126 @@
+
+
+{% extends "base.html" %}
+
+{% block title %}Patient Details - Smart Eye Care{% endblock %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col-12">
+        <div class="card shadow-sm border-0 rounded-3 overflow-hidden">
+            <div class="card-body p-4">
+                <h2 class="card-title">Patient Details: {{ patient.name }}</h2>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4 mb-4">
+    <div class="col-md-6">
+        <div class="card shadow-sm border-0 rounded-3 overflow-hidden">
+            <div class="card-header bg-primary text-white">
+                <h5 class="mb-0">Personal Information</h5>
+            </div>
+            <div class="card-body">
+                <p><strong>Name:</strong> {{ patient.name }}</p>
+                <p><strong>Email:</strong> {{ patient.email }}</p>
+                <p><strong>Phone:</strong> {{ patient.phone }}</p>
+                <p><strong>Location:</strong> {{ patient.location }}</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card shadow-sm border-0 rounded-3 overflow-hidden">
+            <div class="card-header bg-info text-white">
+                <h5 class="mb-0">Prediction Summary</h5>
+            </div>
+            <div class="card-body">
+                <p><strong>Total Predictions:</strong> {{ predictions|length }}</p>
+                {% if predictions %}
+                    {% set latest_prediction = predictions[0] %}
+                    <p><strong>Latest Prediction:</strong> {{ latest_prediction.predicted_class.replace('_', ' ').title() }}</p>
+                    <p><strong>Latest Date:</strong> {{ latest_prediction.timestamp.strftime('%d %b %Y') }}</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4 mb-4">
+    <div class="col-12">
+        <div class="card shadow-sm border-0 rounded-3 overflow-hidden">
+            <div class="card-header bg-success text-white">
+                <h5 class="mb-0">Prediction History</h5>
+            </div>
+            <!-- In templates/admin/patient_details.html, replace the modal with a link to the new page -->
+
+<div class="card-body">
+    <div class="row g-3">
+        {% for prediction in predictions %}
+        <div class="col-md-6">
+            <div class="card shadow-sm border-0 rounded-3 overflow-hidden">
+                <div class="row g-0">
+                    <div class="col-md-4">
+                        <img src="{{ url_for('uploaded_file', filename=prediction.image_path) }}" alt="Retinal Image" class="img-fluid rounded-start h-100" style="object-fit: cover;">
+                    </div>
+                    <div class="col-md-8">
+                        <div class="card-body">
+                            <h6 class="card-title">{{ prediction.predicted_class.replace('_', ' ').title() }}</h6>
+                            <p class="card-text">{{ prediction.explanation[:100] }}...</p>
+                            <p class="card-text"><small class="text-muted">{{ prediction.timestamp.strftime('%d %b %Y, %I:%M %p') }}</small></p>
+                            <a href="{{ url_for('admin_prediction_detail', prediction_id=prediction.id) }}" class="btn btn-primary btn-sm">View Details</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4 mb-4">
+    <div class="col-12">
+        <div class="card shadow-sm border-0 rounded-3 overflow-hidden">
+            <div class="card-header bg-warning text-dark">
+                <h5 class="mb-0">Documents</h5>
+            </div>
+            <div class="card-body">
+                {% if documents %}
+                    <div class="table-responsive">
+                        <table class="table table-hover">
+                            <thead>
+                                <tr>
+                                    <th>Filename</th>
+                                    <th>Upload Date</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for document in documents %}
+                                <tr>
+                                    <td>{{ document.filename }}</td>
+                                    <td>{{ document.timestamp.strftime('%d %b %Y, %I:%M %p') }}</td>
+                                    <td>
+                                        <a href="{{ url_for('uploaded_file', filename=document.file_path) }}" class="btn btn-sm btn-outline-primary" target="_blank">View</a>
+                                        <a href="{{ url_for('uploaded_file', filename=document.file_path) }}" class="btn btn-sm btn-outline-success" download="{{ document.filename }}">Download</a>
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                {% else %}
+                    <p class="text-muted">No documents uploaded by this patient.</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="text-center mt-4">
+    <a href="{{ url_for('admin_patients') }}" class="btn btn-outline-primary">Back to Patients</a>
+</div>
+{% endblock %}

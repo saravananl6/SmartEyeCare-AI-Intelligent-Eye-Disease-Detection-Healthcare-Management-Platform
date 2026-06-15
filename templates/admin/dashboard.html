@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+
+{% block title %}Admin Dashboard - Smart Eye Care{% endblock %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col-12">
+        <div class="card shadow-sm border-0 rounded-3 overflow-hidden">
+            <div class="card-body p-4">
+                <h2 class="card-title">Admin Dashboard</h2>
+                <p class="card-text">System overview and analytics</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+<div class="row g-4 mb-4">
+    <div class="col-md-3">
+        <div class="card shadow-sm border-0 rounded-3 overflow-hidden h-100">
+            <div class="card-body p-4 text-center">
+                <div class="feature-icon bg-primary bg-gradient text-white rounded-circle d-flex align-items-center justify-content-center mb-3 mx-auto" style="width: 60px; height: 60px;">
+                    <i class="fas fa-users fa-2x"></i>
+                </div>
+                <h5 class="card-title">Patients</h5>
+                <h2 class="text-primary">{{ patient_count }}</h2>
+                <a href="{{ url_for('admin_patients') }}" class="btn btn-primary btn-sm">View All</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card shadow-sm border-0 rounded-3 overflow-hidden h-100">
+            <div class="card-body p-4 text-center">
+                <div class="feature-icon bg-success bg-gradient text-white rounded-circle d-flex align-items-center justify-content-center mb-3 mx-auto" style="width: 60px; height: 60px;">
+                    <i class="fas fa-user-md fa-2x"></i>
+                </div>
+                <h5 class="card-title">Doctors</h5>
+                <h2 class="text-success">{{ doctor_count }}</h2>
+                <a href="{{ url_for('admin_doctors') }}" class="btn btn-success btn-sm">View All</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card shadow-sm border-0 rounded-3 overflow-hidden h-100">
+            <div class="card-body p-4 text-center">
+                <div class="feature-icon bg-info bg-gradient text-white rounded-circle d-flex align-items-center justify-content-center mb-3 mx-auto" style="width: 60px; height: 60px;">
+                    <i class="fas fa-brain fa-2x"></i>
+                </div>
+                <h5 class="card-title">Predictions</h5>
+                <h2 class="text-info">{{ prediction_count }}</h2>
+                <a href="{{ url_for('admin_analytics') }}" class="btn btn-info btn-sm">View Analytics</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card shadow-sm border-0 rounded-3 overflow-hidden h-100">
+            <div class="card-body p-4 text-center">
+                <div class="feature-icon bg-warning bg-gradient text-white rounded-circle d-flex align-items-center justify-content-center mb-3 mx-auto" style="width: 60px; height: 60px;">
+                    <i class="fas fa-calendar fa-2x"></i>
+                </div>
+                <h5 class="card-title">Appointments</h5>
+                <h2 class="text-warning">{{ appointment_count }}</h2>
+                <a href="{{ url_for('admin_analytics') }}" class="btn btn-warning btn-sm">View Analytics</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+    
+</div>
+{% endblock %}

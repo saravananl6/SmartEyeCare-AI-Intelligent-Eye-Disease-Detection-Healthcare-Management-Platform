@@ -1,0 +1,92 @@
+{% extends "base.html" %}
+
+{% block title %}Appointments - Smart Eye Care{% endblock %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col-12">
+        <div class="card shadow-sm border-0 rounded-3 overflow-hidden">
+            <div class="card-body p-4">
+                <h2 class="card-title">My Appointments</h2>
+                <p class="card-text">View and manage your appointments</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="card shadow-sm border-0 rounded-3 overflow-hidden">
+    
+
+<div class="card-body p-4">
+    {% if appointments %}
+        {% for appointment in appointments %}
+        <div class="card shadow-sm border-0 rounded-3 overflow-hidden mb-4">
+            <div class="card-header {% if appointment.status == 'pending' %}bg-warning text-dark{% elif appointment.status == 'accepted' %}bg-success text-white{% else %}bg-danger text-white{% endif %}">
+                <div class="d-flex justify-content-between align-items-center">
+                    <h5 class="mb-0">Appointment with {{ appointment.patient.name }}</h5>
+                    <div>
+                        {% if appointment.status == 'pending' %}
+                            <span class="badge bg-dark">Pending</span>
+                        {% elif appointment.status == 'accepted' %}
+                            <span class="badge bg-light text-dark">Accepted</span>
+                        {% else %}
+                            <span class="badge bg-light text-dark">Rejected</span>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-4">
+                        <h6>Personal Information</h6>
+                        <p><strong>Name:</strong> {{ appointment.patient.name }}</p>
+                        <p><strong>Email:</strong> {{ appointment.patient.email }}</p>
+                        <p><strong>Phone:</strong> {{ appointment.patient.phone }}</p>
+                        <p><strong>Location:</strong> {{ appointment.patient.location }}</p>
+                        <p><strong>Appointment Date:</strong> {{ appointment.date.strftime('%d %b %Y') }}</p>
+                    </div>
+                    <div class="col-md-8">
+                        <h6>Prediction History</h6>
+                        {% set patient_predictions = appointment.patient.predictions %}
+                        {% if patient_predictions %}
+                            <div class="row g-3">
+                                {% for prediction in patient_predictions %}
+                                <div class="col-md-6">
+                                    <div class="card shadow-sm border-0 rounded-3 overflow-hidden">
+                                        <div class="row g-0">
+                                            <div class="col-md-4">
+                                                <img src="{{ url_for('uploaded_file', filename=prediction.image_path) }}" alt="Retinal Image" class="img-fluid rounded-start h-100" style="object-fit: cover;">
+                                            </div>
+                                            <div class="col-md-8">
+                                                <div class="card-body">
+                                                    <h6 class="card-title">{{ prediction.predicted_class.replace('_', ' ').title() }}</h6>
+                                                    <p class="card-text">{{ prediction.explanation[:50] }}...</p>
+                                                    <p class="card-text"><small class="text-muted">{{ prediction.timestamp.strftime('%d %b %Y, %I:%M %p') }}</small></p>
+                                                    <a href="{{ url_for('doctor_prediction_detail', prediction_id=prediction.id) }}" class="btn btn-primary btn-sm">View Details</a>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                {% endfor %}
+                            </div>
+                        {% else %}
+                            <p class="text-muted">No predictions found for this patient.</p>
+                        {% endif %}
+                    </div>
+                </div>
+                <div class="mt-3">
+                    {% if appointment.status == 'pending' %}
+                        <a href="{{ url_for('doctor_update_appointment', appointment_id=appointment.id, status='accepted') }}" class="btn btn-success me-1">Accept</a>
+                        <a href="{{ url_for('doctor_update_appointment', appointment_id=appointment.id, status='rejected') }}" class="btn btn-danger">Reject</a>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    {% else %}
+        <p class="text-muted">No appointments found.</p>
+    {% endif %}
+</div>
+</div>
+{% endblock %}
